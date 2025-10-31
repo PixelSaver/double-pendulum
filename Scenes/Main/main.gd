@@ -4,7 +4,7 @@ class_name Main
 const PENDULUM = preload("res://Scenes/Pendulum/pendulum.tscn")
 
 func _ready() -> void:
-	for i in range(-4, 0):
+	for i in range(-10, 0):
 		spawn_pendulum(i)
 
 func spawn_pendulum(idx:int):
@@ -38,4 +38,9 @@ func spawn_pendulum(idx:int):
 	#
 	add_child(tex_rect)
 	
-	
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		Simulation.pause_play()
+	if event.is_action_pressed("ui_accept"):
+		Simulation.step_simulation()

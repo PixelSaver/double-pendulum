@@ -39,6 +39,7 @@ func _ready():
 	trail.gradient = trail_gradient
 	await get_tree().process_frame
 	trail.clear_points()
+	Simulation.step_sim.connect(_on_sim_step)
 
 func get_derivatives(t1, t2, w1, w2):
 	var delta = t2 - t1
@@ -86,7 +87,17 @@ func rk4_step(t1, t2, w1, w2, dt):
 	
 	return [new_t1, new_t2, new_w1, new_w2]
 
+func _on_sim_step():
+	var result = rk4_step(theta_1, theta_2, omega_1, omega_2, FIXED_DT)
+	theta_1 = result[0]
+	theta_2 = result[1]
+	omega_1 = result[2]
+	omega_2 = result[3]
+	queue_redraw()
+
 func _process(delta):
+	if not Simulation.playing: return
+	 
 	accumulator += delta * time_scale
 	
 	while accumulator >= FIXED_DT:

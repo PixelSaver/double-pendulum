@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxe6fbxb2witf"]
+
+[ext_resource type="Script" uid="uid://h6nhabs0hgjc" path="res://Scenes/Main/main.gd" id="1_1r6ip"]
+[ext_resource type="PackedScene" uid="uid://c786wh850g5he" path="res://Scenes/Pendulum/pendulum.tscn" id="2_lixft"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1r6ip")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+disable_3d = true
+handle_input_locally = false
+render_target_update_mode = 0
+
+[node name="Pendulum" parent="SubViewportContainer/SubViewport" instance=ExtResource("2_lixft")]

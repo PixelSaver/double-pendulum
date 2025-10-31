@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Double Pendulum"
-run/main_scene="res://Scenes/Pendulum/pendulum.tscn"
+run/main_scene="uid://bxe6fbxb2witf"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://Assets/icon.svg"
+
+[autoload]
+
+Simulation="*res://Scripts/simulation.gd"
 
 [display]
 

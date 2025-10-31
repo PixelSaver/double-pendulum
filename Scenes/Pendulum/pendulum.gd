@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 class_name Pendulum
 
 @export_category("Pendulum Tweaks")
@@ -19,7 +19,7 @@ class_name Pendulum
 @export_category("Trail")
 @export var trail : Line2D
 @export var trail_gradient : Gradient
-@export var MAX_TRAIL = 300
+@export var MAX_TRAIL = 1000
 @export var trail_width : float = 10. : 
 	set(val):
 		if not trail: return

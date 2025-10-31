@@ -10,8 +10,12 @@ class_name Pendulum
 @export_range(0., 1., 0.00000001) var damping : float = 0.99
 @export_category("Simulation Tweaks")
 @export_range(.5, 10.) var time_scale : float = 1.
+@export_range(30., 244.) var sim_fps : float = 60.
 @export_category("Pendulum Misc")
 @export var pend_point : Marker2D 
+
+var FIXED_DT = 1.0 / sim_fps
+var accumulator = 0.0
 
 func _ready():
 	print("Simple Euler Pendulum - FPS dependent")
@@ -19,7 +23,7 @@ func _ready():
 func angular_acceleration(theta):
 	return -(gravity / length) * sin(theta)
 
-func rk4_step(theta, omega, dt):
+func rk4_step(theta, omega, dt) -> Array[float]:
 	var k1_theta = omega
 	var k1_omega = angular_acceleration(theta)
 	
@@ -38,9 +42,13 @@ func rk4_step(theta, omega, dt):
 	return [new_theta, new_omega]
 
 func _process(delta):
-	var result = rk4_step(angle, angular_velocity, delta * time_scale)
-	angle = result[0]
-	angular_velocity = result[1] * damping
+	accumulator += delta * time_scale
+	
+	while accumulator >= FIXED_DT:
+		var result = rk4_step(angle, angular_velocity, FIXED_DT)
+		angle = result[0]
+		angular_velocity = result[1]
+		accumulator -= FIXED_DT
 	
 	queue_redraw()
 

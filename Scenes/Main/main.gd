@@ -7,6 +7,9 @@ var pend_list : Array[Pendulum]= []
 func _ready() -> void:
 	for i in range(-10, 0):
 		spawn_pendulum(i)
+	await get_tree().process_frame
+	Simulation.step_simulation()
+	#Simulation.step_simulation()
 
 func spawn_pendulum(idx:int):
 	var sub_view_cont := Control.new()
@@ -27,7 +30,7 @@ func spawn_pendulum(idx:int):
 	
 	var inst := PENDULUM.instantiate() as Pendulum
 	sub_view.add_child(inst)
-	inst.length_2 += float(idx) * 30.0
+	inst.length_2 += float(idx) * 3.0
 	pend_list.append(inst)
 	
 	var tex_rect := TextureRect.new()

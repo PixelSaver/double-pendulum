@@ -29,3 +29,20 @@ func apply_state(pend: Pendulum):
 	if damping != null: pend.damping = damping
 	if trail_width != null: pend.trail_width = trail_width
 	if max_trail != null: pend.MAX_TRAIL = max_trail
+
+func read_state(pend:Pendulum):
+	if pend == null:
+		return
+	time_scale = pend.time_scale
+	length_1 = pend.length_1
+	length_2 = pend.length_2
+	mass_1 = pend.mass_1
+	mass_2 = pend.mass_2
+	theta_1 = pend.theta_1
+	theta_2 = pend.theta_2
+	omega_1 = pend.omega_1
+	omega_2 = pend.omega_2
+	gravity = pend.gravity
+	damping = pend.damping
+	trail_width = pend.trail_width
+	max_trail = pend.MAX_TRAIL

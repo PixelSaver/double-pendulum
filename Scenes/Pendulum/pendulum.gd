@@ -7,7 +7,7 @@ class_name Pendulum
 @export var mass_1 = 1.
 @export var mass_2 = 1.
 @export var length_1 = 200.0
-@export var length_2 = 200.0
+@export var length_2 = 150.0
 @export var angular_velocity = 0.0
 @export var gravity = 9.81
 @export_range(0., 1., 0.00000001) var damping : float = 0.99
@@ -16,6 +16,14 @@ class_name Pendulum
 @export_range(30., 244.) var sim_fps : float = 60.
 @export_category("Pendulum Misc")
 @export var pend_point : Marker2D 
+@export_category("Trail")
+@export var trail : Line2D
+@export var trail_gradient : Gradient
+@export var MAX_TRAIL = 300
+@export var trail_width : float = 10. : 
+	set(val):
+		if not trail: return
+		trail.width = val
 
 # Physics state
 var theta_1 = PI / 2
@@ -25,13 +33,12 @@ var omega_2 = 0.0
 
 var FIXED_DT = 1.0 / sim_fps
 var accumulator = 0.0
-#Trail
-@onready var trail : Line2D = Line2D.new()
-var trail_points = []
-const MAX_TRAIL = 500
 
 func _ready():
 	print("Simple Euler Pendulum - FPS dependent")
+	trail.gradient = trail_gradient
+	await get_tree().process_frame
+	trail.clear_points()
 
 func get_derivatives(t1, t2, w1, w2):
 	var delta = t2 - t1
@@ -105,18 +112,18 @@ func _draw():
 	trail.add_point(pos2)
 	if trail.get_point_count() > MAX_TRAIL:
 		trail.remove_point(0)
+	trail.show()
 	
 	var bg_col = Color("#4c4c4c")
 	
-	draw_line(pivot, pos1, Color.WHITE, 3)
-	draw_line(pos1, pos2, Color.WHITE, 3)
+	draw_line(pivot, pos1, Color.WHITE, 5)
+	draw_circle(pivot, 2.5, Color.WHITE)
+	draw_line(pos1, pos2, Color.WHITE, 5)
 	
-	draw_circle(pivot, 8, bg_col)
-	
-	draw_circle(pos1, 10*sqrt(mass_1) + 2, Color.AQUAMARINE)
-	draw_circle(pos1, 10*sqrt(mass_1), bg_col)
-	draw_circle(pos2, 10*sqrt(mass_2) + 2, Color.AQUAMARINE)
-	draw_circle(pos2, 10*sqrt(mass_2), bg_col)
+	draw_circle(pos1, 15*sqrt(mass_1) + 5, Color.AQUAMARINE)
+	draw_circle(pos1, 15*sqrt(mass_1), bg_col)
+	draw_circle(pos2, 15*sqrt(mass_2) + 5, Color.AQUAMARINE)
+	draw_circle(pos2, 15*sqrt(mass_2), bg_col)
 	
 	draw_string(ThemeDB.fallback_font, Vector2(10, 30), 
 		"DETERMINISTIC DOUBLE PENDULUM", HORIZONTAL_ALIGNMENT_LEFT, -1, 32)

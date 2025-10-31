@@ -1,23 +1,33 @@
-[gd_scene load_steps=2 format=3 uid="uid://c786wh850g5he"]
+[gd_scene load_steps=3 format=3 uid="uid://c786wh850g5he"]
 
 [ext_resource type="Script" uid="uid://ds4uwqxrrpfe2" path="res://Scenes/Pendulum/pendulum.gd" id="1_dayky"]
 
-[node name="Pendulum" type="Node2D" node_paths=PackedStringArray("pend_point")]
+[sub_resource type="Gradient" id="Gradient_dayky"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.7529412, 1, 1, 0, 0.7647059, 1, 1, 0.76862746, 1, 1, 1, 1)
+
+[node name="Pendulum" type="Node2D" node_paths=PackedStringArray("pend_point", "trail")]
 script = ExtResource("1_dayky")
 damping = 0.9999
 time_scale = 4.859
-pend_point = NodePath("CanvasLayer/CenterContainer/Control/PendulumPoint")
+pend_point = NodePath("CanvasLayer/PendPivotCont/Control/PendulumPoint")
+trail = NodePath("Line2D")
+trail_gradient = SubResource("Gradient_dayky")
+trail_width = 5.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+[node name="PendPivotCont" type="CenterContainer" parent="CanvasLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Control" type="Control" parent="CanvasLayer/CenterContainer"]
+[node name="Control" type="Control" parent="CanvasLayer/PendPivotCont"]
 layout_mode = 2
 
-[node name="PendulumPoint" type="Marker2D" parent="CanvasLayer/CenterContainer/Control"]
+[node name="PendulumPoint" type="Marker2D" parent="CanvasLayer/PendPivotCont/Control"]
+
+[node name="Line2D" type="Line2D" parent="."]
+z_index = -1

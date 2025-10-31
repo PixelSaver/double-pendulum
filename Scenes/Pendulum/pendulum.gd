@@ -103,7 +103,7 @@ func _draw():
 	var pos2 = pivot + Vector2(x2, y2)
 	
 	trail.add_point(pos2)
-	if trail_points.size() > MAX_TRAIL:
+	if trail.get_point_count() > MAX_TRAIL:
 		trail.remove_point(0)
 	
 	draw_line(pivot, pos1, Color.WHITE, 3)
@@ -122,9 +122,3 @@ func _draw():
 		"Physics: Fixed 240 Hz with RK4", 16)
 	draw_string(ThemeDB.fallback_font, Vector2(10, 90), 
 		"Result: Same every time!", 16)
-	
-	# Info
-	draw_string(ThemeDB.fallback_font, Vector2(10, 30), 
-		"Euler Integration (inaccurate)", 16)
-	draw_string(ThemeDB.fallback_font, Vector2(10, 50), 
-		"FPS: " + str(Engine.get_frames_per_second()), 16)

@@ -25,7 +25,7 @@ func spawn_pendulum(idx:int):
 	sub_view_cont.add_child(sub_view)
 	
 	var inst := PENDULUM.instantiate() as Pendulum
-	add_child(inst)
+	sub_view.add_child(inst)
 	inst.length_2 += float(idx) * 30.0
 	
 	var tex_rect := TextureRect.new()
@@ -33,9 +33,9 @@ func spawn_pendulum(idx:int):
 	tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tex_rect.stretch_mode = TextureRect.STRETCH_SCALE
 	tex_rect.size = get_viewport_rect().size
-	var alpha : float = ease(lerp(.2, 1., float(-idx)/4.), 3.)
+	var alpha : float = lerp(1., .5, float(-idx)/4.)
 	tex_rect.modulate.a = alpha
-	
+	#
 	add_child(tex_rect)
 	
 	

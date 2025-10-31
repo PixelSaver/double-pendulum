@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c786wh850g5he"]
+
+[ext_resource type="Script" uid="uid://ds4uwqxrrpfe2" path="res://Scenes/Pendulum/pendulum.gd" id="1_dayky"]
+
+[node name="Pendulum" type="Node2D"]
+script = ExtResource("1_dayky")

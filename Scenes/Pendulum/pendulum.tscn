@@ -2,5 +2,20 @@
 
 [ext_resource type="Script" uid="uid://ds4uwqxrrpfe2" path="res://Scenes/Pendulum/pendulum.gd" id="1_dayky"]
 
-[node name="Pendulum" type="Node2D"]
+[node name="Pendulum" type="Node2D" node_paths=PackedStringArray("pend_point")]
 script = ExtResource("1_dayky")
+pend_point = NodePath("CanvasLayer/CenterContainer/Control/PendulumPoint")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+
+[node name="PendulumPoint" type="Marker2D" parent="CanvasLayer/CenterContainer/Control"]

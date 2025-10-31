@@ -1,49 +1,38 @@
 extends Node2D
+class_name Pendulum
 
-# Pendulum parameters
-var l1 := 125.0
-var l2 := 125.0
-var m1 := 10.0
-var m2 := 10.0
-var g := 9.81
+@export_category("Pendulum Tweaks")
+## Initial Angle
+@export var angle = PI / 4 
+@export var angular_velocity = 0.0
+@export var length = 200.0
+@export var gravity = 9.81
+@export var damping = 0.99
+@export_category("Pendulum Misc")
+@export var pend_point : Marker2D 
 
-# State variables
-var theta1 := PI / 2
-var theta2 := PI / 4
-var omega1 := 0.0
-var omega2 := 0.0
+func _ready():
+	print("Simple Euler Pendulum - FPS dependent")
 
-func _process(delta: float) -> void:
-	# --- Physics update for double pendulum ---
-	var num1 = -g * (2 * m1 + m2) * sin(theta1)
-	var num2 = -m2 * g * sin(theta1 - 2 * theta2)
-	var num3 = -2 * sin(theta1 - theta2) * m2
-	var num4 = omega2 * omega2 * l2 + omega1 * omega1 * l1 * cos(theta1 - theta2)
-	var den = l1 * (2 * m1 + m2 - m2 * cos(2 * theta1 - 2 * theta2))
-	var a1 = (num1 + num2 + num3 * num4) / den
-
-	num1 = 2 * sin(theta1 - theta2)
-	num2 = omega1 * omega1 * l1 * (m1 + m2)
-	num3 = g * (m1 + m2) * cos(theta1)
-	num4 = omega2 * omega2 * l2 * m2 * cos(theta1 - theta2)
-	den = l2 * (2 * m1 + m2 - m2 * cos(2 * theta1 - 2 * theta2))
-	var a2 = (num1 * (num2 + num3 + num4)) / den
-
-	omega1 += a1 * delta
-	omega2 += a2 * delta
-	theta1 += omega1 * delta
-	theta2 += omega2 * delta
-
+func _process(delta):
+	var angular_acceleration = -(gravity / length) * sin(angle)
+	
+	angular_velocity += angular_acceleration * delta
+	angular_velocity *= damping
+	angle += angular_velocity * delta
+	
 	queue_redraw()
 
-
-func _draw() -> void:
-	var origin = Vector2(300, 200)
-
-	var p1 = origin + Vector2(l1 * sin(theta1), l1 * cos(theta1))
-	var p2 = p1 + Vector2(l2 * sin(theta2), l2 * cos(theta2))
-
-	draw_line(origin, p1, Color.WHITE, 2)
-	draw_line(p1, p2, Color.WHITE, 2)
-	draw_circle(p1, 6, Color.RED)
-	draw_circle(p2, 6, Color.BLUE)
+func _draw():
+	var pivot = pend_point.global_position
+	var bob_pos = pivot + Vector2(sin(angle), cos(angle)) * length
+	
+	draw_line(pivot, bob_pos, Color.WHITE, 2)
+	draw_circle(pivot, 5, Color.RED)
+	draw_circle(bob_pos, 15, Color.CYAN)
+	
+	# Info
+	draw_string(ThemeDB.fallback_font, Vector2(10, 30), 
+		"Euler Integration (inaccurate)", 16)
+	draw_string(ThemeDB.fallback_font, Vector2(10, 50), 
+		"FPS: " + str(Engine.get_frames_per_second()), 16)

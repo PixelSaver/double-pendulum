@@ -113,16 +113,14 @@ func _draw():
 	
 	draw_circle(pivot, 8, bg_col)
 	
-	draw_circle(pos1, 10*sqrt(mass_1) + 2, Color.CYAN)
+	draw_circle(pos1, 10*sqrt(mass_1) + 2, Color.AQUAMARINE)
 	draw_circle(pos1, 10*sqrt(mass_1), bg_col)
-	draw_circle(pos2, 10*sqrt(mass_2) + 2, Color.CYAN)
+	draw_circle(pos2, 10*sqrt(mass_2) + 2, Color.AQUAMARINE)
 	draw_circle(pos2, 10*sqrt(mass_2), bg_col)
 	
 	draw_string(ThemeDB.fallback_font, Vector2(10, 30), 
-		"DETERMINISTIC DOUBLE PENDULUM", 16)
-	draw_string(ThemeDB.fallback_font, Vector2(10, 50), 
-		"Render FPS: " + str(Engine.get_frames_per_second()), 16)
+		"DETERMINISTIC DOUBLE PENDULUM", HORIZONTAL_ALIGNMENT_LEFT, -1, 32)
 	draw_string(ThemeDB.fallback_font, Vector2(10, 70), 
-		"Physics: Fixed 240 Hz with RK4", 16)
-	draw_string(ThemeDB.fallback_font, Vector2(10, 90), 
-		"Result: Same every time!", 16)
+		"Render FPS: " + str(Engine.get_frames_per_second()), HORIZONTAL_ALIGNMENT_LEFT, -1, 32)
+	draw_string(ThemeDB.fallback_font, Vector2(10, 110), 
+		"Physics: Fixed "+str(sim_fps)+" Hz with RK4", HORIZONTAL_ALIGNMENT_LEFT, -1, 32)

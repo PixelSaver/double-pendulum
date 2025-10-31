@@ -2,6 +2,7 @@ extends Control
 class_name Main
 
 const PENDULUM = preload("res://Scenes/Pendulum/pendulum.tscn")
+var pend_list : Array[Pendulum]= []
 
 func _ready() -> void:
 	for i in range(-10, 0):
@@ -27,6 +28,7 @@ func spawn_pendulum(idx:int):
 	var inst := PENDULUM.instantiate() as Pendulum
 	sub_view.add_child(inst)
 	inst.length_2 += float(idx) * 30.0
+	pend_list.append(inst)
 	
 	var tex_rect := TextureRect.new()
 	tex_rect.texture = sub_view.get_texture()
@@ -35,7 +37,7 @@ func spawn_pendulum(idx:int):
 	tex_rect.size = get_viewport_rect().size
 	var alpha : float = lerp(1., .5, float(-idx)/4.)
 	tex_rect.modulate.a = alpha
-	#
+	
 	add_child(tex_rect)
 	
 
@@ -44,3 +46,7 @@ func _input(event: InputEvent) -> void:
 		Simulation.pause_play()
 	if event.is_action_pressed("ui_accept"):
 		Simulation.step_simulation()
+
+func update_pend_states(sim_state:SimulationState):
+	for pend in pend_list:
+		sim_state.apply_state(pend)

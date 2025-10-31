@@ -1,11 +1,31 @@
 extends Node
+class_name SimulationState
 
+var time_scale : float = 1.0
+var length_1 : float
+var length_2 : float
+var mass_1 : float
+var mass_2 : float
+var theta_1 : float
+var theta_2 : float
+var omega_1 : float
+var omega_2 : float
+var gravity : float
+var damping : float
+var trail_width : float
+var max_trail : int
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func apply_state(pend: Pendulum):
+	if time_scale != null: pend.time_scale = time_scale
+	if length_1 != null: pend.length_1 = length_1
+	if length_2 != null: pend.length_2 = length_2
+	if mass_1 != null: pend.mass_1 = mass_1
+	if mass_2 != null: pend.mass_2 = mass_2
+	if theta_1 != null: pend.theta_1 = theta_1
+	if theta_2 != null: pend.theta_2 = theta_2
+	if omega_1 != null: pend.omega_1 = omega_1
+	if omega_2 != null: pend.omega_2 = omega_2
+	if gravity != null: pend.gravity = gravity
+	if damping != null: pend.damping = damping
+	if trail_width != null: pend.trail_width = trail_width
+	if max_trail != null: pend.MAX_TRAIL = max_trail

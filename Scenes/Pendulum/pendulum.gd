@@ -113,10 +113,10 @@ func _draw():
 	
 	draw_circle(pivot, 8, bg_col)
 	
-	draw_circle(pos1, 10*mass_1 + 2, Color.CYAN)
-	draw_circle(pos1, 10*mass_1, bg_col)
-	draw_circle(pos2, 10*mass_2 + 2, Color.CYAN)
-	draw_circle(pos2, 10*mass_2, bg_col)
+	draw_circle(pos1, 10*sqrt(mass_1) + 2, Color.CYAN)
+	draw_circle(pos1, 10*sqrt(mass_1), bg_col)
+	draw_circle(pos2, 10*sqrt(mass_2) + 2, Color.CYAN)
+	draw_circle(pos2, 10*sqrt(mass_2), bg_col)
 	
 	draw_string(ThemeDB.fallback_font, Vector2(10, 30), 
 		"DETERMINISTIC DOUBLE PENDULUM", 16)

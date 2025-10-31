@@ -5,7 +5,7 @@
 [node name="Pendulum" type="Node2D" node_paths=PackedStringArray("pend_point")]
 script = ExtResource("1_dayky")
 mass_1 = 2.65
-mass_2 = 2.555
+mass_2 = 5.99
 damping = 0.9999
 time_scale = 4.859
 pend_point = NodePath("CanvasLayer/CenterContainer/Control/PendulumPoint")

@@ -106,13 +106,17 @@ func _draw():
 	if trail.get_point_count() > MAX_TRAIL:
 		trail.remove_point(0)
 	
+	var bg_col = Color("#4c4c4c")
+	
 	draw_line(pivot, pos1, Color.WHITE, 3)
 	draw_line(pos1, pos2, Color.WHITE, 3)
 	
-	draw_circle(pivot, 8, Color.RED)
+	draw_circle(pivot, 8, bg_col)
 	
-	draw_circle(pos1, 12, Color(1, 0.5, 0))
-	draw_circle(pos2, 12, Color.CYAN)
+	draw_circle(pos1, 10*mass_1 + 2, Color.CYAN)
+	draw_circle(pos1, 10*mass_1, bg_col)
+	draw_circle(pos2, 10*mass_2 + 2, Color.CYAN)
+	draw_circle(pos2, 10*mass_2, bg_col)
 	
 	draw_string(ThemeDB.fallback_font, Vector2(10, 30), 
 		"DETERMINISTIC DOUBLE PENDULUM", 16)

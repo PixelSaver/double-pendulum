@@ -10,6 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jn0ci")
+time_step = 10.0
 color_mode = Array[String](["avg", "avg", "avg", "full"])
 texture_rect = NodePath("TextureRect")
 show_initial_conditions = false

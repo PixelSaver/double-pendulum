@@ -45,7 +45,6 @@ func spawn_pendulum(idx:int):
 	tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
 	add_child(tex_rect)
-	
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -56,3 +55,5 @@ func _input(event: InputEvent) -> void:
 func update_pend_states(sim_state:SimulationState):
 	for pend in pend_list:
 		sim_state.apply_state(pend)
+	if Simulation.playing == false:
+		Simulation.step_simulation()

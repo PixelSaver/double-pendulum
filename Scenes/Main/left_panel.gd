@@ -19,6 +19,8 @@ func _ready():
 			var inst = SIM_VAR_SCENE.instantiate() as SimulationVariable
 			inst.init(var_name, sim_state)
 			
+			inst.change_sim_state.connect(_on_change_sim_state)
+			
 			#slider.connect("value_changed", Callable(self, "_on_ui_slider_changed").bind([var_name]))
 			#hbox.add_child(slider)
 			#
@@ -26,13 +28,7 @@ func _ready():
 			
 			
 			vbox.add_child(inst)
-
-func _on_ui_slider_changed(value, var_name):
-	sim_state.set(var_name, value)
-	main.update_pend_states(sim_state)
-
-func _on_ui_text_changed(text, var_name, slider):
-	var value = float(text)
-	sim_state.set(var_name, value)
-	slider.value = value
+func _on_change_sim_state(var_name:String, value:float):
+	sim_state = SimulationState.new()
+	sim_state.set_value(var_name, value)
 	main.update_pend_states(sim_state)

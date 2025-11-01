@@ -12,7 +12,7 @@ static var omega_1_range : Vector2 = Vector2(0., 2*PI)
 static var omega_2_range : Vector2 = Vector2(0., 2*PI)
 static var gravity_range : Vector2 = Vector2(0.,9.81*10.)
 static var damping_range : Vector2 = Vector2(0., 1.)
-static var trail_width_range : Vector2 = Vector2(1., 20.)
+static var trail_width_range : Vector2 = Vector2(0., 20.)
 static var max_trail_range : Vector2 = Vector2(1, 1000)
 var values := {}
 

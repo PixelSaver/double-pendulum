@@ -43,7 +43,7 @@ func spawn_pendulum(idx:int):
 	tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tex_rect.stretch_mode = TextureRect.STRETCH_SCALE
 	tex_rect.size = get_viewport_rect().size
-	var alpha : float = lerp(1., .5, float(-idx)/50.)
+	var alpha : float = ease(lerp(1., .2, float(-idx)/50.), 3.)
 	tex_rect.modulate.a = alpha
 	tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	

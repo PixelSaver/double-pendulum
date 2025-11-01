@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bxe6fbxb2witf"]
+[gd_scene load_steps=5 format=3 uid="uid://bxe6fbxb2witf"]
 
 [ext_resource type="Script" uid="uid://h6nhabs0hgjc" path="res://Scenes/Main/main.gd" id="1_1r6ip"]
 [ext_resource type="Theme" uid="uid://ms8onm3dafuh" path="res://Assets/main.tres" id="1_qw60k"]
 [ext_resource type="Script" uid="uid://c7og7hvrqrq02" path="res://Scenes/Main/left_panel.gd" id="3_5yls4"]
+[ext_resource type="PackedScene" uid="uid://c5qbhh57ys7ig" path="res://Scenes/Main/sim_var.tscn" id="4_5yls4"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -11,53 +12,41 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
+mouse_filter = 2
 theme = ExtResource("1_qw60k")
 script = ExtResource("1_1r6ip")
 
-[node name="Left" type="Panel" parent="."]
+[node name="Right" type="Panel" parent="." node_paths=PackedStringArray("vbox")]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.3
+anchor_left = 0.75
+anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
+mouse_filter = 2
 script = ExtResource("3_5yls4")
+vbox = NodePath("ScrollContainer/VBoxContainer")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Left"]
-visible = false
+[node name="ScrollContainer" type="ScrollContainer" parent="Right"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
+mouse_filter = 2
+horizontal_scroll_mode = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Left/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Right/ScrollContainer"]
+custom_minimum_size = Vector2(432, 1000)
 layout_mode = 2
-alignment = 1
+focus_mode = 2
+mouse_filter = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Left/VBoxContainer/HBoxContainer"]
+[node name="SimVar" parent="Right/ScrollContainer/VBoxContainer" instance=ExtResource("4_5yls4")]
+visible = false
 layout_mode = 2
-bbcode_enabled = true
-text = "Length 1"
-fit_content = true
-autowrap_mode = 0
-vertical_alignment = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Left/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-
-[node name="LineEdit" type="LineEdit" parent="Left/VBoxContainer/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="HSlider" type="HSlider" parent="Left/VBoxContainer/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="Right" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.7
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2

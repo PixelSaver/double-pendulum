@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5qbhh57ys7ig"]
+
+[ext_resource type="Script" uid="uid://baundhks5xtne" path="res://Scenes/Main/sim_var.gd" id="1_by2m2"]
+
+[node name="SimVar" type="HBoxContainer" node_paths=PackedStringArray("label", "text_edit", "slider")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+mouse_filter = 2
+alignment = 1
+script = ExtResource("1_by2m2")
+label = NodePath("RichTextLabel")
+text_edit = NodePath("VBoxContainer/LineEdit")
+slider = NodePath("VBoxContainer/HSlider")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "Length 1"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+focus_mode = 2
+mouse_filter = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+middle_mouse_paste_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer"]
+layout_mode = 2

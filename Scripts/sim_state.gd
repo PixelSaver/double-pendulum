@@ -1,19 +1,32 @@
 extends Node
 class_name SimulationState
 
-var time_scale : float = 1.0
+var time_scale : float 
+static var time_scale_range : Vector2 = Vector2(1.,10.)
 var length_1 : float
+static var length_1_range : Vector2 = Vector2(10.,500.)
 var length_2 : float
+static var length_2_range : Vector2 = Vector2(10.,500.)
 var mass_1 : float
+static var mass_1_range : Vector2 = Vector2(0.1,100.)
 var mass_2 : float
+static var mass_2_range : Vector2 = Vector2(0.1,100.)
 var theta_1 : float
+static var theta_1_range : Vector2 = Vector2(0., 2*PI)
 var theta_2 : float
+static var theta_2_range : Vector2 = Vector2(0., 2*PI)
 var omega_1 : float
+static var omega_1_range : Vector2 = Vector2(0., 2*PI)
 var omega_2 : float
+static var omega_2_range : Vector2 = Vector2(0., 2*PI)
 var gravity : float
+static var gravity_range : Vector2 = Vector2(0.,9.81*10.)
 var damping : float
+static var damping_range : Vector2 = Vector2(0., 1.)
 var trail_width : float
+static var trail_width_range : Vector2 = Vector2(1., 20.)
 var max_trail : int
+static var max_trail_range : Vector2 = Vector2(1, 1000)
 
 func apply_state(pend: Pendulum):
 	if time_scale != null: pend.time_scale = time_scale

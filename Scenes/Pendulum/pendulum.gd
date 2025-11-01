@@ -35,7 +35,6 @@ var FIXED_DT = 1.0 / sim_fps
 var accumulator = 0.0
 
 func _ready():
-	print("Simple Euler Pendulum - FPS dependent")
 	trail.gradient = trail_gradient
 	await get_tree().process_frame
 	trail.clear_points()

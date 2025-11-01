@@ -5,11 +5,11 @@ const PENDULUM = preload("res://Scenes/Pendulum/pendulum.tscn")
 var pend_list : Array[Pendulum]= []
 
 func _ready() -> void:
-	for i in range(-10, 0):
+	for i in range(-50, 0):
 		spawn_pendulum(i)
 	await get_tree().process_frame
 	Simulation.step_simulation()
-	#Simulation.step_simulation()
+	grab_focus()
 
 func spawn_pendulum(idx:int):
 	var sub_view_cont := Control.new()
@@ -19,6 +19,8 @@ func spawn_pendulum(idx:int):
 	sub_view_cont.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sub_view_cont.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sub_view_cont.custom_minimum_size = get_viewport_rect().size
+	sub_view_cont.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	sub_view_cont.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
 	var sub_view := SubViewport.new()
 	sub_view.size = get_viewport_rect().size
@@ -30,7 +32,7 @@ func spawn_pendulum(idx:int):
 	
 	var inst := PENDULUM.instantiate() as Pendulum
 	sub_view.add_child(inst)
-	inst.length_2 += float(idx) * 3.0
+	inst.length_2 += float(idx) * .3
 	pend_list.append(inst)
 	
 	var tex_rect := TextureRect.new()
@@ -38,8 +40,9 @@ func spawn_pendulum(idx:int):
 	tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tex_rect.stretch_mode = TextureRect.STRETCH_SCALE
 	tex_rect.size = get_viewport_rect().size
-	var alpha : float = lerp(1., .5, float(-idx)/4.)
+	var alpha : float = lerp(1., .5, float(-idx)/50.)
 	tex_rect.modulate.a = alpha
+	tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
 	add_child(tex_rect)
 	

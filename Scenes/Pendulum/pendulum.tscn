@@ -1,10 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://c786wh850g5he"]
+[gd_scene load_steps=4 format=3 uid="uid://c786wh850g5he"]
 
 [ext_resource type="Script" uid="uid://ds4uwqxrrpfe2" path="res://Scenes/Pendulum/pendulum.gd" id="1_dayky"]
 
 [sub_resource type="Gradient" id="Gradient_dayky"]
 offsets = PackedFloat32Array(0, 0.3148855, 1)
 colors = PackedColorArray(0, 0, 0, 0, 0.410758, 0.748522, 0.9088199, 0.3148855, 1, 1, 1, 0.69411767)
+
+[sub_resource type="Curve" id="Curve_dayky"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Pendulum" type="Control" node_paths=PackedStringArray("pend_point", "trail")]
 layout_mode = 3
@@ -15,6 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_dayky")
+time_scale = 5.0
 pend_point = NodePath("PendPivotCont/Control/PendulumPoint")
 trail = NodePath("Line2D")
 trail_gradient = SubResource("Gradient_dayky")
@@ -36,3 +41,4 @@ mouse_filter = 2
 
 [node name="Line2D" type="Line2D" parent="."]
 z_index = -1
+width_curve = SubResource("Curve_dayky")

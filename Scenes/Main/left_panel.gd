@@ -1,6 +1,6 @@
 extends Panel
 
-const VARS_TO_CONTROL = ["time_scale", "length_1", "length_2", "mass_1", "mass_2", "theta_1", "theta_2", "omega_1", "omega_2", "gravity", "damping", "trail_width", "max_trail"]
+const VARS_TO_CONTROL = ["time_scale", "length_1", "length_2", "mass_1", "mass_2", "gravity", "damping", "trail_width", "max_trail"]
 @export var vbox : VBoxContainer
 const SIM_VAR_SCENE = preload("res://Scenes/Main/sim_var.tscn")
 @onready var main = get_parent() as Main
@@ -21,10 +21,6 @@ func _ready():
 			
 			inst.change_sim_state.connect(_on_change_sim_state)
 			
-			#slider.connect("value_changed", Callable(self, "_on_ui_slider_changed").bind([var_name]))
-			#hbox.add_child(slider)
-			#
-			#line_edit.connect("text_changed", Callable(self, "_on_ui_text_changed").bind([var_name, slider]))
 			
 			
 			vbox.add_child(inst)

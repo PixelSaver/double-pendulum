@@ -3,6 +3,7 @@ class_name Main
 
 const PENDULUM = preload("res://Scenes/Pendulum/pendulum.tscn")
 var pend_list : Array[Pendulum]= []
+@export var pause_play_but : Button
 
 func _ready() -> void:
 	for i in range(-50, 0):
@@ -10,6 +11,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	Simulation.step_simulation()
 	grab_focus()
+	
+	pause_play_but.toggled.connect(_on_play_toggled)
 
 func spawn_pendulum(idx:int):
 	var sub_view_cont := Control.new()
@@ -32,7 +35,7 @@ func spawn_pendulum(idx:int):
 	
 	var inst := PENDULUM.instantiate() as Pendulum
 	sub_view.add_child(inst)
-	inst.length_2 += float(idx) * .3
+	inst.theta_2 += float(idx) * .001
 	pend_list.append(inst)
 	
 	var tex_rect := TextureRect.new()
@@ -57,3 +60,10 @@ func update_pend_states(sim_state:SimulationState):
 		sim_state.apply_state(pend)
 	if Simulation.playing == false:
 		Simulation.step_simulation()
+
+func _on_play_toggled(play:bool):
+	Simulation.playing = play
+	if play:
+		pause_play_but.text = "Playing"
+	else:
+		pause_play_but.text = "Paused"
